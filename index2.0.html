@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PandyLoverFamily</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#007cf0,#00dfd8);
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+}
+
+.container{
+background:rgba(0,0,0,0.65);
+padding:40px;
+border-radius:20px;
+width:340px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+h1{
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#00c6ff;
+color:white;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+transition:0.3s;
+}
+
+button:hover{
+background:#00a2ff;
+transform:scale(1.05);
+}
+
+.hidden{
+display:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container" id="loginBox">
+
+<h1>PandyLoverFamily</h1>
+
+<p>Únete a la familia oficial</p>
+
+<input type="email" id="email" placeholder="Correo electrónico">
+
+<input type="password" id="password" placeholder="Contraseña">
+
+<button onclick="register()">Registrarse</button>
+
+<button onclick="login()">Iniciar sesión</button>
+
+</div>
+
+<div class="container hidden" id="welcomeBox">
+
+<h1>Bienvenido a la PandyLoverFamily 🎉</h1>
+
+<p>
+
+Ahora formas parte de esta gran familia.<br><br>
+
+A partir de ahora recibirás las nuevas noticias y novedades de  
+<b>Andy De La Cruz</b>.
+
+<br><br>
+
+Gracias por apoyar y ser parte de esta comunidad.
+
+</p>
+
+<button onclick="logout()">Cerrar sesión</button>
+
+</div>
+
+<script>
+
+function register(){
+
+let email=document.getElementById("email").value;
+let pass=document.getElementById("password").value;
+
+if(email=="" || pass==""){
+alert("Completa todos los campos");
+return;
+}
+
+localStorage.setItem("userEmail",email);
+localStorage.setItem("userPass",pass);
+
+alert("Registro completado");
+
+}
+
+function login(){
+
+let email=document.getElementById("email").value;
+let pass=document.getElementById("password").value;
+
+let savedEmail=localStorage.getItem("userEmail");
+let savedPass=localStorage.getItem("userPass");
+
+if(email===savedEmail && pass===savedPass){
+
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("welcomeBox").classList.remove("hidden");
+
+}else{
+
+alert("Correo o contraseña incorrectos");
+
+}
+
+}
+
+function logout(){
+
+document.getElementById("welcomeBox").classList.add("hidden");
+document.getElementById("loginBox").classList.remove("hidden");
+
+}
+
+</script>
+
+</body>
+
+</html>
